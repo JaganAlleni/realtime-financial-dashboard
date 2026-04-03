@@ -1,0 +1,32 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0f0f13; color: #e5e7eb; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+.app { min-height: 100vh; padding: 1.5rem; }
+.app-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.app-header h1 { font-size: 1.4rem; font-weight: 600; }
+.status { font-size: 0.85rem; padding: 4px 12px; border-radius: 20px; }
+.status.connected { background: #14532d; color: #4ade80; }
+.status.disconnected { background: #3b1515; color: #f87171; }
+.dashboard-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+.card { background: #1c1c24; border: 1px solid #2d2d3a; border-radius: 10px; padding: 1rem 1.25rem; }
+.card.green { border-color: #14532d; }
+.card.red { border-color: #3b1515; }
+.card-label { font-size: 0.75rem; color: #6b7280; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+.card-value { font-size: 1.5rem; font-weight: 600; }
+.card.green .card-value { color: #4ade80; }
+.card.red .card-value { color: #f87171; }
+.bottom-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 1rem; }
+.ticker-table-wrap { background: #1c1c24; border: 1px solid #2d2d3a; border-radius: 10px; padding: 1rem; overflow: auto; }
+.ticker-table-wrap h2, .price-chart h2 { font-size: 0.9rem; font-weight: 500; color: #9ca3af; margin-bottom: 0.75rem; }
+.ticker-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.ticker-table th { text-align: left; padding: 6px 10px; color: #6b7280; font-weight: 500; border-bottom: 1px solid #2d2d3a; }
+.ticker-table td { padding: 7px 10px; }
+.ticker-table tr { cursor: pointer; border-radius: 6px; }
+.ticker-table tr:hover { background: #23232e; }
+.ticker-table tr.selected { background: #1e2a1e; }
+.ticker-table tr.up td:nth-child(3), .ticker-table tr.up td:nth-child(4) { color: #4ade80; }
+.ticker-table tr.down td:nth-child(3), .ticker-table tr.down td:nth-child(4) { color: #f87171; }
+.price-chart { background: #1c1c24; border: 1px solid #2d2d3a; border-radius: 10px; padding: 1rem; }
+@media (max-width: 768px) {
+  .dashboard-cards { grid-template-columns: repeat(2, 1fr); }
+  .bottom-grid { grid-template-columns: 1fr; }
+}
